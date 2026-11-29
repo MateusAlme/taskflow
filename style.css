@@ -132,6 +132,10 @@ h2 {
 }
 
 .botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 0.6rem 1.1rem;
   font: inherit;
   font-weight: 600;
@@ -144,6 +148,44 @@ h2 {
 
 .botao:hover {
   background: #17574a;
+}
+
+.botao:disabled {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+/* ---------- Spinner ---------- */
+.spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+.botao.carregando .spinner {
+  display: block;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Validação ---------- */
+.linha-form input.invalido {
+  border-color: #b3261e;
+}
+
+.aviso {
+  min-height: 1.3rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: #b3261e;
 }
 
 /* ---------- Filtro ---------- */
