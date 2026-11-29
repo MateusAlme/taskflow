@@ -17,6 +17,14 @@
 
   <main class="container">
 
+    <form class="form-tarefa" id="form-tarefa">
+      <label for="nova-tarefa">Nova tarefa</label>
+      <div class="linha-form">
+        <input type="text" id="nova-tarefa" placeholder="Ex.: revisar o pull request" autocomplete="off">
+        <button type="submit" class="botao">Adicionar</button>
+      </div>
+    </form>
+
     <section aria-labelledby="titulo-lista">
       <h2 id="titulo-lista">Minhas tarefas</h2>
 
@@ -44,5 +52,6 @@
     </div>
   </footer>
 
+  <script src="tarefas.js"></script>
 </body>
 </html>
