@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Lista de tarefas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <h1>TaskFlow</h1>
+      <p>Organize o que precisa ser feito</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <form class="form-tarefa" id="form-tarefa">
+      <label for="nova-tarefa">Nova tarefa</label>
+      <div class="linha-form">
+        <input type="text" id="nova-tarefa" placeholder="Ex.: revisar o pull request" autocomplete="off" aria-describedby="aviso">
+        <button type="submit" class="botao">
+          <span class="spinner" aria-hidden="true"></span>
+          Adicionar
+        </button>
+      </div>
+      <p class="aviso" id="aviso" role="alert"></p>
+    </form>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Minhas tarefas</h2>
+
+      <div class="filtros" role="group" aria-label="Filtrar tarefas por status">
+        <button type="button" class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+        <button type="button" class="filtro" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+      </div>
+
+      <ul class="lista" id="lista" data-filtro="todas">
+        <li class="tarefa">
+          <label>
+            <input type="checkbox">
+            <span class="texto">Estudar os comandos do Git Flow</span>
+          </label>
+          <span class="badge">Pendente</span>
+        </li>
+        <li class="tarefa concluida">
+          <label>
+            <input type="checkbox" checked>
+            <span class="texto">Criar o repositório no GitHub</span>
+          </label>
+          <span class="badge">Concluída</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>TaskFlow v1.0.0 | Tópicos em Computação, 2026.2</p>
+    </div>
+  </footer>
+
+  <script src="tarefas.js"></script>
+  <script src="filtro.js"></script>
+</body>
+</html>
