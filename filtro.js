@@ -24,4 +24,6 @@ listaTarefas.addEventListener('change', function (evento) {
 
   item.classList.toggle('concluida', feita);
   item.querySelector('.badge').textContent = feita ? 'Concluída' : 'Pendente';
+
+  salvar();
 });
