@@ -50,10 +50,10 @@ body {
 }
 
 /* ---------- Conteúdo ---------- */
-main {
+main.container {
   flex: 1;
-  padding-top: 1.5rem;
-  padding-bottom: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
 }
 
 h2 {
@@ -74,7 +74,7 @@ h2 {
 .tarefa {
   display: flex;
   align-items: center;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
   background: var(--cartao);
   border: 1px solid var(--linha);
   border-radius: 6px;
@@ -101,7 +101,7 @@ h2 {
 
 /* ---------- Formulário ---------- */
 .form-tarefa {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .form-tarefa label {
@@ -132,6 +132,10 @@ h2 {
 }
 
 .botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 0.6rem 1.1rem;
   font: inherit;
   font-weight: 600;
@@ -146,11 +150,49 @@ h2 {
   background: #17574a;
 }
 
+.botao:disabled {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+/* ---------- Spinner ---------- */
+.spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+.botao.carregando .spinner {
+  display: block;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Validação ---------- */
+.linha-form input.invalido {
+  border-color: #b3261e;
+}
+
+.aviso {
+  min-height: 1.3rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: #b3261e;
+}
+
 /* ---------- Filtro ---------- */
 .filtros {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .filtro {
