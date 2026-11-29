@@ -6,6 +6,24 @@
   --texto-claro: #5d6b72;
   --linha: #d9dbd6;
   --destaque: #1d6b5a;
+  --destaque-forte: #17574a;
+  --sobre-destaque: #ffffff;
+  --pendente: #96590a;
+  --erro: #b3261e;
+}
+
+/* ---------- Modo escuro ---------- */
+body.escuro {
+  --fundo: #161b1e;
+  --cartao: #20272b;
+  --texto: #e7eaeb;
+  --texto-claro: #a7b2b7;
+  --linha: #3a454c;
+  --destaque: #5cc2aa;
+  --destaque-forte: #7fd3bf;
+  --sobre-destaque: #0f1f1b;
+  --pendente: #e3aa55;
+  --erro: #ff8f85;
 }
 
 /* ---------- Base ---------- */
@@ -47,6 +65,29 @@ body {
 .topo p {
   margin: 0.25rem 0 0;
   color: var(--texto-claro);
+}
+
+.topo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.botao-tema {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.botao-tema:hover {
+  border-color: var(--destaque);
 }
 
 /* ---------- Conteúdo ---------- */
@@ -139,7 +180,7 @@ h2 {
   padding: 0.6rem 1.1rem;
   font: inherit;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--sobre-destaque);
   background: var(--destaque);
   border: none;
   border-radius: 6px;
@@ -147,7 +188,7 @@ h2 {
 }
 
 .botao:hover {
-  background: #17574a;
+  background: var(--destaque-forte);
 }
 
 .botao:disabled {
@@ -160,8 +201,9 @@ h2 {
   display: none;
   width: 1rem;
   height: 1rem;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #ffffff;
+  border: 2px solid transparent;
+  border-top-color: var(--sobre-destaque);
+  border-right-color: var(--sobre-destaque);
   border-radius: 50%;
   animation: girar 0.7s linear infinite;
 }
@@ -178,14 +220,14 @@ h2 {
 
 /* ---------- Validação ---------- */
 .linha-form input.invalido {
-  border-color: #b3261e;
+  border-color: var(--erro);
 }
 
 .aviso {
   min-height: 1.3rem;
   margin: 0.35rem 0 0;
   font-size: 0.875rem;
-  color: #b3261e;
+  color: var(--erro);
 }
 
 /* ---------- Filtro ---------- */
@@ -207,7 +249,7 @@ h2 {
 }
 
 .filtro.ativo {
-  color: #ffffff;
+  color: var(--sobre-destaque);
   background: var(--destaque);
   border-color: var(--destaque);
 }
@@ -223,7 +265,7 @@ h2 {
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
-  color: #96590a;
+  color: var(--pendente);
 }
 
 .tarefa.concluida .badge {
