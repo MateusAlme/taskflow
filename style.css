@@ -99,6 +99,53 @@ h2 {
   color: var(--texto-claro);
 }
 
+/* ---------- Formulário ---------- */
+.form-tarefa {
+  margin-bottom: 1.5rem;
+}
+
+.form-tarefa label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.linha-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.linha-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+}
+
+.linha-form input:focus {
+  outline: 2px solid var(--destaque);
+  outline-offset: 1px;
+}
+
+.botao {
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--destaque);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: #17574a;
+}
+
 /* ---------- Rodapé ---------- */
 .rodape {
   padding: 1rem 0;
@@ -120,5 +167,9 @@ h2 {
 
   .tarefa {
     padding: 0.65rem 0.75rem;
+  }
+
+  .linha-form {
+    flex-direction: column;
   }
 }
