@@ -99,6 +99,48 @@ h2 {
   color: var(--texto-claro);
 }
 
+/* ---------- Filtro ---------- */
+.filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtro {
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filtro.ativo {
+  color: #ffffff;
+  background: var(--destaque);
+  border-color: var(--destaque);
+}
+
+.lista[data-filtro="pendentes"] .tarefa.concluida,
+.lista[data-filtro="concluidas"] .tarefa:not(.concluida) {
+  display: none;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  margin-left: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #96590a;
+}
+
+.tarefa.concluida .badge {
+  color: var(--destaque);
+}
+
 /* ---------- Rodapé ---------- */
 .rodape {
   padding: 1rem 0;
@@ -120,5 +162,9 @@ h2 {
 
   .tarefa {
     padding: 0.65rem 0.75rem;
+  }
+
+  .filtros {
+    flex-wrap: wrap;
   }
 }
