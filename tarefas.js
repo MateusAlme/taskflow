@@ -18,8 +18,13 @@ function criarTarefa(texto) {
   span.className = 'texto';
   span.textContent = texto;
 
+  // toda tarefa nova começa como pendente
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = 'Pendente';
+
   label.append(caixa, span);
-  item.append(label);
+  item.append(label, badge);
 
   return item;
 }

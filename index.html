@@ -28,18 +28,26 @@
     <section aria-labelledby="titulo-lista">
       <h2 id="titulo-lista">Minhas tarefas</h2>
 
-      <ul class="lista" id="lista">
+      <div class="filtros" role="group" aria-label="Filtrar tarefas por status">
+        <button type="button" class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+        <button type="button" class="filtro" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+      </div>
+
+      <ul class="lista" id="lista" data-filtro="todas">
         <li class="tarefa">
           <label>
             <input type="checkbox">
             <span class="texto">Estudar os comandos do Git Flow</span>
           </label>
+          <span class="badge">Pendente</span>
         </li>
         <li class="tarefa concluida">
           <label>
             <input type="checkbox" checked>
             <span class="texto">Criar o repositório no GitHub</span>
           </label>
+          <span class="badge">Concluída</span>
         </li>
       </ul>
     </section>
@@ -53,5 +61,6 @@
   </footer>
 
   <script src="tarefas.js"></script>
+  <script src="filtro.js"></script>
 </body>
 </html>
